@@ -1,0 +1,190 @@
+{
+    "info": {
+        "_postman_id": "166d3204-f771-47f0-8070-4e902cc1257f",
+        "name": "Tarea API CRUD 5h - COMPLETA",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        
+        {
+            "name": "GET /productos (Listar y Filtrar)",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/productos?minPrecio=10&activo=true",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "productos"
+                    ],
+                    "query": [
+                        {
+                            "key": "minPrecio",
+                            "value": "10"
+                        },
+                        {
+                            "key": "activo",
+                            "value": "true"
+                        }
+                    ]
+                }
+            }
+        },
+       
+        {
+            "name": "POST /productos (Crear y Capturar ID)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"nombre\": \"Mouse Pad\",\n    \"precio\": 15.5,\n    \"stock\": 50,\n    \"activo\": true\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/productos",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "productos"
+                    ]
+                }
+            },
+            "response": [],
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "// Verifica 201 Created y captura el ID",
+                            "pm.test(\"Status code is 201 Created\", function () {",
+                            "    pm.response.to.have.status(201);",
+                            "});",
+                            "// Captura el ID para usarlo en otras peticiones",
+                            "var responseData = pm.response.json();",
+                            "pm.collectionVariables.set(\"productId\", responseData.id);",
+                            "// Verifica el Header Location",
+                            "pm.test(\"Response has Location header\", function () {",
+                            "    pm.response.to.have.header(\"Location\");",
+                            "});"
+                        ]
+                    }
+                }
+            ]
+        },
+       
+        {
+            "name": "GET /productos/:id (Detalle)",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/productos/{{productId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "productos",
+                        "{{productId}}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        
+        {
+            "name": "PUT /productos/:id (Reemplazo/Upsert)",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"nombre\": \"Mouse Pad PRO (Actualizado)\",\n    \"precio\": 20.00,\n    \"stock\": 60,\n    \"activo\": false\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/productos/{{productId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "productos",
+                        "{{productId}}"
+                    ]
+                }
+            },
+            "response": []
+        },
+       
+        {
+            "name": "PATCH /productos/:id (Parcial)",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"precio\": 22.50,\n    \"stock\": 55\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/productos/{{productId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "productos",
+                        "{{productId}}"
+                    ]
+                }
+            },
+            "response": []
+        },
+        
+        {
+            "name": "DELETE /productos/:id",
+            "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/productos/{{productId}}",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "productos",
+                        "{{productId}}"
+                    ]
+                }
+            },
+            "response": []
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000",
+            "type": "string"
+        },
+        {
+            "key": "productId",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}
